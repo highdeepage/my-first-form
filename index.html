@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>School App</title>
+
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+    <h1>Student Management System</h1>
+
+    <input type="text" id="studentName" placeholder="Student name">
+
+    <input type="text" id="studentClass" placeholder="Class">
+
+    <input type="text" id="studentGender" placeholder="Gender">
+
+    <button onclick="addStudent()">Save Student</button>
+
+    <h2>Students</h2>
+
+    <div id="studentList"></div>
+
+
+    <!-- Supabase JavaScript library -->
+    <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+
+    <!-- Your JavaScript -->
+    <script src="app.js"></script>
+
+</body>
+</html>
