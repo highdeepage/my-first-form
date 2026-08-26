@@ -8,7 +8,10 @@ const supabaseClient = window.supabase.createClient(
 );
 
 
-// SAVE STUDENT
+// =============================
+// ADD STUDENT
+// =============================
+
 async function addStudent() {
 
     const name = document.getElementById("studentName").value;
@@ -42,7 +45,10 @@ async function addStudent() {
 }
 
 
+// =============================
 // LOAD STUDENTS
+// =============================
+
 async function loadStudents() {
 
     const { data, error } = await supabaseClient
@@ -63,14 +69,58 @@ async function loadStudents() {
 
         studentList.innerHTML += `
             <div class="student">
-                <strong>${student.name}</strong><br>
+
+                <strong>${student.name}</strong>
+
+                <button onclick="deleteStudent(${student.id})">
+                    Delete
+                </button>
+
+                <br>
+
                 Class: ${student.class}<br>
                 Gender: ${student.gender}
+
             </div>
         `;
 
     });
 }
 
+
+// =============================
+// DELETE STUDENT
+// =============================
+
+async function deleteStudent(id) {
+
+    const confirmDelete = confirm(
+        "Are you sure you want to delete this student?"
+    );
+
+    if (!confirmDelete) {
+        return;
+    }
+
+    const { error } = await supabaseClient
+        .from("students")
+        .delete()
+        .eq("id", id);
+
+    if (error) {
+        console.error(error);
+        alert("Error deleting student: " + error.message);
+        return;
+    }
+
+    alert("Student deleted successfully!");
+
+    loadStudents();
+}
+
+
+// =============================
+// LOAD DATA WHEN PAGE OPENS
+// =============================
 
 loadStudents();
